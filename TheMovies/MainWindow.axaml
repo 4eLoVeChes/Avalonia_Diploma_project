@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:vm="clr-namespace:TheMovies.MainViewModel"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
+        x:CompileBindings="False"
+        x:Class="TheMovies.MainWindow"
+        Title="TheMovies">
+    
+    <Window.DataContext>
+		<vm:MainViewModel/>
+    </Window.DataContext>
+
+    <StackPanel>
+		<TextBlock Text="Async, UIthread and SQlite"
+                   FontSize="22"
+                   FontWeight="Bold"/>
+
+        <TextBlock Text="{Binding Info}"
+                   FontWeight="SemiBold"/>
+
+        <ProgressBar IsIndeterminate="{Binding IsLoading}"
+                     IsVisible="{Binding IsLoading}"
+                     Height="12"/>
+
+        <Button Content="Загрузить данные"
+                Command="{Binding LoadClickCommand}"/>
+
+        <DataGrid ItemsSource="{Binding Moviess}"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True"/>
+            </StackPanel>
+        </Window>
+</Window>
+
